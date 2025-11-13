@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tourify — Tourism Blog</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- Header -->
+  <header class="border-b bg-white/90 backdrop-blur sticky top-0 z-40">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="text-emerald-600 font-bold text-2xl">Tourify</a>
+
+      <nav class="hidden md:flex gap-6 text-sm">
+        <a href="index.html">Home</a>
+        <a href="tourism.html" class="text-emerald-600 font-semibold">Tourism</a>
+        <a href="index.html#spots">Tourist Spots</a>
+        <a href="index.html#guides">Tour Guides</a>
+        <a href="index.html#booking">Booking</a>
+        <a href="index.html#support">Support</a>
+        <a href="login.html" class="px-4 py-2 border rounded-full text-emerald-600 border-emerald-600 hover:bg-emerald-600 hover:text-white">
+          Login
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-12">
+
+    <h1 class="text-3xl font-bold mb-4">About Tourism in Bangladesh</h1>
+    <p class="text-slate-600 leading-7">
+      Bangladesh is a land of natural beauty, rich culture, and warm hospitality, offering visitors a unique blend of scenic landscapes and historical heritage. From the world’s longest natural sea beach in Cox’s Bazar to the magnificent Sundarbans, home of the Royal Bengal Tiger, the country is full of diverse attractions. The green hills of Bandarban, the tea gardens of Srimangal, and the quiet charm of Kuakata—where both sunrise and sunset can be enjoyed—make Bangladesh a paradise for nature lovers. Culturally, the country holds treasures like Paharpur Buddhist Vihara, Shat Gombuj Mosque, Panam City, Lalbagh Fort, and Ahsan Manzil, reflecting centuries of history and architectural glory. Eco-tourism destinations such as Lawachara National Park, Ratargul Swamp Forest, and St. Martin’s coral island attract adventure seekers, while the hills, waterfalls, and trekking routes of the Chittagong Hill Tracts offer thrilling experiences. Bangladeshi cuisine—famous for biriyani, hilsa, mezban beef, and street foods—adds to the delight of every visitor. Tourism plays a growing role in the economy by creating jobs, supporting local businesses, and promoting regional development. Although challenges like limited infrastructure, poor global promotion, and environmental issues remain, Bangladesh has immense future potential with government initiatives focusing on improved transport, modern tourist facilities, and eco-friendly tourism. With its breathtaking nature, vibrant traditions, and friendly people, Bangladesh stands as a rising destination for travelers seeking authentic and memorable experiences.
+    </p>
+
+    <img 
+      src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=1600&auto=format&fit=crop" 
+      class="mt-8 rounded-2xl shadow"
+    />
+
+    <section class="mt-10">
+      <h2 class="text-2xl font-semibold mb-4">Why Bangladesh is an Amazing Travel Destination?</h2>
+      <ul class="space-y-2 text-slate-700">
+        <li>• World’s longest natural sea beach in Cox’s Bazar</li>
+        <li>• Green hills, cloud valleys & tribal culture in Rangamati & Sajek</li>
+        <li>• Mangrove wonders of Sundarbans — home of the Royal Bengal Tiger</li>
+        <li>• Historic cities like Sonargaon, Panam City, and Paharpur</li>
+        <li>• River cruises and rural village life</li>
+        <li>• Friendly local people & diverse food culture</li>
+      </ul>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-semibold mb-4">Top Experiences for Travelers</h2>
+      <p class="leading-7 text-slate-600">
+        Adventure seekers will enjoy mountain trekking, boat rides, scuba diving, and exploring tribal lifestyles.
+        Cultural travelers can enjoy traditional festivals, local cuisines, and ancient architectural sites.
+        Nature lovers can explore rivers, forests, and wildlife sanctuaries.
+      </p>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-semibold mb-4">Travel Tips</h2>
+      <ul class="space-y-2 text-slate-700">
+        <li>• Best season to travel: October – March</li>
+        <li>• Always book trusted guides</li>
+        <li>• Keep copies of your ID/passport</li>
+        <li>• Respect local culture & dress modestly in villages</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="mt-12 border-t">
+    <p class="text-center py-6 text-sm text-slate-500">
+      © <span id="year"></span> Tourify — All Rights Reserved.
+    </p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

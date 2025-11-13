@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tourify — Booking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- Header -->
+  <header class="border-b bg-white/90 backdrop-blur sticky top-0 z-40">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="text-emerald-600 font-bold text-2xl">Tourify</a>
+
+      <nav class="hidden md:flex gap-6 text-sm">
+        <a href="index.html">Home</a>
+        <a href="tourism.html">Tourism</a>
+        <a href="tourist-spots.html">Tourist Spots</a>
+        <a href="tour-guides.html">Tour Guides</a>
+        <a href="booking.html" class="text-emerald-600 font-semibold">Booking</a>
+        <a href="index.html#support">Support</a>
+        <a href="contact.html">Contact</a>
+
+        <a href="login.html"
+          class="px-4 py-2 border rounded-full text-emerald-600 border-emerald-600 hover:bg-emerald-600 hover:text-white transition">
+          Login
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container mx-auto px-4 py-12">
+
+    <!-- Page Description -->
+    <section>
+      <h1 class="text-3xl font-bold">Book Your Destination</h1>
+      <p class="mt-2 text-slate-600 leading-7 max-w-2xl">
+        Select your destination, travel date and number of people — submit your booking
+        and our team will confirm everything for you. Enjoy a smooth, safe and memorable
+        travel experience with verified tour operators.
+      </p>
+
+      <ul class="mt-4 text-slate-700 space-y-1">
+        <li>• 24/7 customer support</li>
+        <li>• Secure online payment</li>
+        <li>• Booking confirmation within minutes</li>
+        <li>• Free cancellation within 24 hours</li>
+      </ul>
+    </section>
+
+    <!-- Booking Card -->
+    <section class="mt-10">
+      <div class="border rounded-2xl bg-white p-8 shadow-sm">
+
+        <form id="bookingForm" class="grid md:grid-cols-2 gap-6">
+          
+          <div>
+            <label class="text-sm font-medium">Destination</label>
+            <select id="destination" class="w-full mt-1 px-3 py-2 border rounded-xl">
+              <option>Cox’s Bazar Beach</option>
+              <option>Sajek Valley</option>
+              <option>Saint Martin’s Island</option>
+              <option>Sonargaon</option>
+              <option>Ratargul Swamp Forest</option>
+              <option>Bisnakandi</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-sm font-medium">Date</label>
+            <input type="date" id="date" class="w-full mt-1 px-3 py-2 border rounded-xl" required />
+          </div>
+
+          <div>
+            <label class="text-sm font-medium">People</label>
+            <input type="number" id="people" min="1" value="2" class="w-full mt-1 px-3 py-2 border rounded-xl" required />
+          </div>
+
+          <div>
+            <label class="text-sm font-medium">Contact Email</label>
+            <input type="email" id="email" placeholder="you@example.com"
+              class="w-full mt-1 px-3 py-2 border rounded-xl" required />
+          </div>
+
+          <div class="md:col-span-2 mt-4">
+            <button
+              class="w-full px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-semibold">
+              Submit Booking
+            </button>
+          </div>
+
+          <p id="msg" class="hidden text-emerald-700 font-medium md:col-span-2">
+            Booking request submitted successfully!
+          </p>
+
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-12 border-t">
+    <p class="text-center py-6 text-sm text-slate-500">
+      © <span id="year"></span> Tourify — All Rights Reserved.
+    </p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("msg").classList.remove("hidden");
+      setTimeout(() => {
+        document.getElementById("msg").classList.add("hidden");
+      }, 2500);
+    });
+  </script>
+
+</body>
+</html>

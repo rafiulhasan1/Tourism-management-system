@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tourify — Support & FAQs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- Navbar -->
+  <header class="border-b bg-white/90 backdrop-blur sticky top-0 z-40">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="text-emerald-600 font-bold text-2xl">Tourify</a>
+
+      <nav class="hidden md:flex gap-6 text-sm">
+        <a href="index.html">Home</a>
+        <a href="tourism.html">Tourism</a>
+        <a href="tourist-spots.html">Tourist Spots</a>
+        <a href="tour-guides.html">Tour Guides</a>
+        <a href="booking.html">Booking</a>
+        <a href="support.html" class="text-emerald-600 font-semibold">Support</a>
+        <a href="contact.html">Contact</a>
+
+        <a href="login.html"
+          class="px-4 py-2 border rounded-full text-emerald-600 border-emerald-600 hover:bg-emerald-600 hover:text-white transition">
+          Login
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-12">
+
+    <!-- Support Intro -->
+    <section class="max-w-3xl">
+      <h1 class="text-3xl font-bold">Support & FAQs</h1>
+      <p class="mt-2 text-slate-600 leading-7">
+        Need help with your trip, booking, or guide? Find answers to common questions or contact our support team anytime.
+        We’re here 24/7 to assist you with travel-related enquiries.
+      </p>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="mt-10 grid gap-6">
+      
+      <!-- FAQ Item -->
+      <details class="border bg-white rounded-xl p-4 shadow-sm">
+        <summary class="font-medium cursor-pointer">How can I pay?</summary>
+        <p class="mt-2 text-slate-600">
+          We accept bKash, Nagad, Rocket, Visa, Mastercard, and secure online gateways. Cash payments are not recommended.
+        </p>
+      </details>
+
+      <details class="border bg-white rounded-xl p-4 shadow-sm">
+        <summary class="font-medium cursor-pointer">Are guides verified?</summary>
+        <p class="mt-2 text-slate-600">
+          Yes! All guides on Tourify are identity verified, have training certificates, and are highly rated by travelers.
+        </p>
+      </details>
+
+      <details class="border bg-white rounded-xl p-4 shadow-sm">
+        <summary class="font-medium cursor-pointer">What if I cancel?</summary>
+        <p class="mt-2 text-slate-600">
+          Free cancellation within 24 hours. After that, partial charges may apply depending on destination policies.
+        </p>
+      </details>
+
+      <details class="border bg-white rounded-xl p-4 shadow-sm">
+        <summary class="font-medium cursor-pointer">Emergency hotline?</summary>
+        <p class="mt-2 text-slate-600">
+          For urgent assistance, call our 24/7 hotline: +880 1999-000000
+        </p>
+      </details>
+
+      <details class="border bg-white rounded-xl p-4 shadow-sm">
+        <summary class="font-medium cursor-pointer">Can I modify my booking?</summary>
+        <p class="mt-2 text-slate-600">
+          Yes, you can modify your trip date or guide up to 12 hours before your journey. No extra fee required.
+        </p>
+      </details>
+
+    </section>
+
+    <!-- Contact Support Section -->
+    <section class="mt-16 grid md:grid-cols-2 gap-10">
+
+      <div class="border bg-white rounded-2xl p-6 shadow-sm">
+        <h2 class="font-semibold text-xl mb-3">Contact Support</h2>
+        <p class="text-slate-600 leading-7">
+          Our team is available 24/7 to assist you with bookings, payments, or guide issues.
+        </p>
+
+        <ul class="mt-4 text-slate-700 space-y-1">
+          <li>📞 Phone: +880 1XXX-XXXXXX</li>
+          <li>✉️ Email: help@tourify.local</li>
+          <li>🌐 Website: www.tourify.local</li>
+        </ul>
+      </div>
+
+      <!-- Support Form -->
+      <div class="border bg-white rounded-2xl p-6 shadow-sm">
+        <h2 class="font-semibold text-xl mb-3">Send a Message</h2>
+
+        <form id="supportForm" class="grid gap-4">
+          <input
+            type="text"
+            placeholder="Your Name"
+            required
+            class="w-full px-3 py-2 border rounded-xl"
+          />
+          <input
+            type="email"
+            placeholder="Your Email"
+            required
+            class="w-full px-3 py-2 border rounded-xl"
+          />
+          <textarea
+            placeholder="Write your message..."
+            rows="4"
+            required
+            class="w-full px-3 py-2 border rounded-xl"
+          ></textarea>
+
+          <button
+            class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-semibold">
+            Submit
+          </button>
+
+          <p id="msg" class="hidden text-emerald-700 font-medium">Message sent!</p>
+        </form>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t bg-emerald-900 text-white py-10">
+    <div class="container mx-auto px-4 grid md:grid-cols-3 gap-8">
+
+      <div>
+        <h3 class="font-semibold text-lg">Tourify</h3>
+        <p class="mt-2 text-sm">Your smart travel companion.</p>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-lg">Quick Links</h3>
+        <ul class="mt-2 space-y-1 text-sm">
+          <li><a href="tourist-spots.html" class="hover:underline">Spots</a></li>
+          <li><a href="tour-guides.html" class="hover:underline">Guides</a></li>
+          <li><a href="booking.html" class="hover:underline">Booking</a></li>
+          <li><a href="contact.html" class="hover:underline">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-lg">Newsletter</h3>
+        <div class="flex mt-2">
+          <input
+            type="email"
+            placeholder="Your email"
+            class="flex-grow px-3 py-2 rounded-l-xl text-black"
+          />
+          <button class="px-4 py-2 bg-amber-500 rounded-r-xl text-black font-semibold">
+            Join
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="text-center text-sm mt-8 opacity-75">
+      © <span id="year"></span> Tourify — All rights reserved.
+    </p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("supportForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("msg").classList.remove("hidden");
+      setTimeout(() => {
+        document.getElementById("msg").classList.add("hidden");
+      }, 2500);
+    });
+  </script>
+
+</body>
+</html>

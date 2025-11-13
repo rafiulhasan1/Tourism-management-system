@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tourify — Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .container { max-width: 1100px; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 flex flex-col">
+
+  <!-- Top bar -->
+  <header class="border-b bg-white/90 backdrop-blur">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="text-emerald-600 font-bold text-2xl">Tourify</a>
+      <a href="index.html"
+         class="text-sm text-slate-600 hover:text-emerald-600">
+        ← Back to home
+      </a>
+    </div>
+  </header>
+
+  <!-- Center card -->
+  <main class="flex-1 flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md">
+      <div class="bg-white rounded-2xl shadow-md border p-8">
+
+        <!-- Title & subtitle -->
+        <h1 id="formTitle" class="text-2xl font-bold text-slate-800 text-center">
+          Login to your account
+        </h1>
+        <p id="formSubtitle" class="mt-2 text-sm text-slate-600 text-center">
+          Access your bookings and saved trips.
+        </p>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="mt-6 space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700">Email</label>
+            <input
+              type="email"
+              required
+              placeholder="you@example.com"
+              class="mt-1 w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+            />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between">
+              <label class="block text-sm font-medium text-slate-700">Password</label>
+              <button type="button" class="text-xs text-emerald-600 hover:underline">
+                Forgot password?
+              </button>
+            </div>
+            <input
+              type="password"
+              required
+              placeholder="••••••••"
+              class="mt-1 w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+            />
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="flex items-center gap-2 text-sm text-slate-600">
+              <input type="checkbox" class="rounded border-slate-300" />
+              Remember me
+            </label>
+          </div>
+
+          <button
+            class="w-full mt-2 inline-flex justify-center items-center px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition">
+            Login
+          </button>
+
+          <p id="loginMsg" class="mt-2 text-center text-sm text-emerald-700 hidden">
+            Demo only — backend not connected yet.
+          </p>
+        </form>
+
+        <!-- REGISTER FORM (hidden by default) -->
+        <form id="registerForm" class="mt-6 space-y-4 hidden">
+          <div class="grid gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700">Full Name</label>
+              <input
+                type="text"
+                required
+                placeholder="Your name"
+                class="mt-1 w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700">Email</label>
+              <input
+                type="email"
+                required
+                placeholder="you@example.com"
+                class="mt-1 w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700">Password</label>
+              <input
+                type="password"
+                required
+                placeholder="Create a password"
+                class="mt-1 w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700">Confirm Password</label>
+              <input
+                type="password"
+                required
+                placeholder="Repeat your password"
+                class="mt-1 w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+              />
+            </div>
+          </div>
+
+          <button
+            class="w-full mt-2 inline-flex justify-center items-center px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition">
+            Create account
+          </button>
+
+          <p id="registerMsg" class="mt-2 text-center text-sm text-emerald-700 hidden">
+            Demo only — registration not connected yet.
+          </p>
+        </form>
+
+        <!-- Toggle text -->
+        <p class="mt-6 text-center text-sm text-slate-600">
+          <span id="toggleText">
+            Don’t have an account?
+          </span>
+          <button id="toggleLink"
+                  class="text-emerald-600 hover:underline font-medium">
+            Create one
+          </button>
+        </p>
+      </div>
+
+      <p class="mt-4 text-center text-xs text-slate-500">
+        © <span id="year"></span> Tourify. All rights reserved.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const formTitle = document.getElementById("formTitle");
+    const formSubtitle = document.getElementById("formSubtitle");
+    const toggleText = document.getElementById("toggleText");
+    const toggleLink = document.getElementById("toggleLink");
+    const loginMsg = document.getElementById("loginMsg");
+    const registerMsg = document.getElementById("registerMsg");
+
+    let isLogin = true; // current mode
+
+    // Toggle between login & register
+    toggleLink.addEventListener("click", function () {
+      isLogin = !isLogin;
+
+      if (isLogin) {
+        // show login
+        loginForm.classList.remove("hidden");
+        registerForm.classList.add("hidden");
+        formTitle.textContent = "Login to your account";
+        formSubtitle.textContent = "Access your bookings and saved trips.";
+        toggleText.textContent = "Don’t have an account?";
+        toggleLink.textContent = "Create one";
+      } else {
+        // show register
+        loginForm.classList.add("hidden");
+        registerForm.classList.remove("hidden");
+        formTitle.textContent = "Create an account";
+        formSubtitle.textContent = "Save your trips and manage your bookings easily.";
+        toggleText.textContent = "Already have an account?";
+        toggleLink.textContent = "Log in";
+      }
+    });
+
+    // Demo handlers (no real backend yet)
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      loginMsg.classList.remove("hidden");
+      setTimeout(() => loginMsg.classList.add("hidden"), 3000);
+    });
+
+    registerForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      registerMsg.classList.remove("hidden");
+      setTimeout(() => registerMsg.classList.add("hidden"), 3000);
+    });
+  </script>
+</body>
+</html>

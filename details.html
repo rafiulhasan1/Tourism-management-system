@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tourify — Spot Details</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .container { max-width: 1100px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <!-- Top Bar / Breadcrumb -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="text-emerald-600 font-bold text-xl">Tourify</a>
+      <nav class="text-sm text-slate-600"><a class="hover:text-emerald-600" href="index.html">Home</a> <span class="mx-2">/</span> <span id="crumb">Spot</span></nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-8 grid lg:grid-cols-3 gap-8">
+    <!-- Left: Gallery + Description -->
+    <section class="lg:col-span-2">
+      <div class="rounded-2xl overflow-hidden shadow-sm">
+        <img id="heroImg" src="" alt="" class="w-full h-72 md:h-96 object-cover" />
+      </div>
+
+      <div class="mt-6">
+        <h1 id="spotName" class="text-2xl md:text-3xl font-extrabold"></h1>
+        <p id="spotPlace" class="text-slate-600 mt-1"></p>
+
+        <div class="mt-6 grid md:grid-cols-2 gap-4">
+          <article class="rounded-2xl border bg-white p-5 shadow-sm">
+            <h2 class="font-semibold mb-2">Highlights</h2>
+            <ul id="highlights" class="space-y-1 text-sm text-slate-700">
+              <!-- filled by JS -->
+            </ul>
+          </article>
+          <article class="rounded-2xl border bg-white p-5 shadow-sm">
+            <h2 class="font-semibold mb-2">Good to Know</h2>
+            <ul class="space-y-1 text-sm text-slate-700">
+              <li>Best season: Nov–Mar</li>
+              <li>Local guide recommended</li>
+              <li>Family & group friendly</li>
+            </ul>
+          </article>
+        </div>
+
+        <article class="mt-6 rounded-2xl border bg-white p-6 shadow-sm">
+          <h2 class="font-semibold mb-3">About this place</h2>
+          <p id="about" class="leading-7 text-slate-700"></p>
+        </article>
+
+        <article class="mt-6 rounded-2xl border bg-white p-6 shadow-sm">
+          <h2 class="font-semibold mb-3">Map</h2>
+          <div class="aspect-[16/9] w-full rounded-xl bg-slate-200 grid place-items-center text-slate-500">Map placeholder</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Right: Booking Card -->
+    <aside class="lg:col-span-1">
+      <div class="rounded-2xl border bg-white p-6 shadow-sm sticky top-24">
+        <div class="flex items-baseline justify-between">
+          <div>
+            <p class="text-sm text-slate-500">From</p>
+            <p class="text-2xl font-extrabold text-emerald-700"><span id="priceCurr">৳</span> <span id="price">0</span></p>
+          </div>
+          <div class="text-sm text-slate-500" id="ratingWrap"></div>
+        </div>
+
+        <form id="bookForm" class="mt-4 grid gap-3">
+          <label class="text-sm">Date
+            <input type="date" class="w-full mt-1 border rounded-xl px-3 py-2" required />
+          </label>
+          <label class="text-sm">People
+            <input type="number" min="1" value="2" class="w-full mt-1 border rounded-xl px-3 py-2" required />
+          </label>
+          <label class="text-sm">Contact Email
+            <input type="email" placeholder="you@example.com" class="w-full mt-1 border rounded-xl px-3 py-2" required />
+          </label>
+          <button class="mt-2 inline-flex justify-center items-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-semibold">Book Now</button>
+          <p id="bookMsg" class="hidden text-emerald-700 font-medium">Thanks! Your booking is requested.</p>
+        </form>
+
+        <a href="index.html#spots" class="mt-4 inline-block text-sm text-slate-600 hover:text-emerald-700">← Back to all spots</a>
+      </div>
+
+      <div class="mt-6 rounded-2xl border bg-white p-6 shadow-sm">
+        <h3 class="font-semibold mb-2">Need Help?</h3>
+        <p class="text-sm text-slate-600">24/7 support: +880 1XXX-XXXXXX</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="mt-10 border-t">
+    <p class="container mx-auto px-4 py-6 text-center text-sm text-slate-500">© <span id="year"></span> Tourify</p>
+  </footer>
+
+  <script>
+    // OPTIONAL: If you have a backend, set API_BASE
+    const API_BASE = window.API_BASE || ""; // e.g., "http://localhost:5000"
+
+    // Fallback local data (same ids as main page's demo data)
+    const fallbackSpots = [
+      { id: 1, _id: "1", name: 'Cox’s Bazar Beach', place: 'Cox’s Bazar', img: 'https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?q=80&w=1200&auto=format&fit=crop', price: 3500, rating: 4.7,
+        highlights: ['World’s longest natural sea beach', 'Watersports & seafood', 'Sunrise & sunset points'],
+        about: 'Cox’s Bazar features a 120 km long sandy beach along the Bay of Bengal. It\'s perfect for beach walks, surfing, and enjoying fresh seafood. Nearby attractions include Himchori and Inani Beach.'
+      },
+      { id: 2, _id: "2", name: 'Sajek Valley', place: 'Rangamati', img: 'https://images.unsplash.com/photo-1520975922321-4bde8b255106?q=80&w=1200&auto=format&fit=crop', price: 4200, rating: 4.8,
+        highlights: ['Cloud-kissed hills', 'Sunrise viewpoint', 'Local tribal culture'],
+        about: 'Sajek Valley is known as the kingdom of clouds. It offers panoramic hill views, cool weather, and unique hospitality from indigenous communities.'
+      },
+      { id: 3, _id: "3", name: 'Saint Martin’s Island', place: 'Teknaf', img: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=80&w=1200&auto=format&fit=crop', price: 4800, rating: 4.6,
+        highlights: ['Coral island', 'Crystal clear water', 'Fresh seafood'],
+        about: 'Saint Martin’s is Bangladesh’s only coral island. Relax on the beach, cycle around the island, and enjoy the blue water with coconut gardens.'
+      },
+      { id: 4, _id: "4", name: 'Sonargaon', place: 'Narayanganj', img: 'https://images.unsplash.com/photo-1545259741-2ea3ebf61fa8?q=80&w=1200&auto=format&fit=crop', price: 1800, rating: 4.4,
+        highlights: ['Panam City ruins', 'Folk & Crafts Museum', 'Day trip from Dhaka'],
+        about: 'Sonargaon is a historic city with Mughal-era structures and Panam City ruins. The museum showcases folk art and crafts of Bangladesh.'
+      },
+      { id: 5, _id: "5", name: 'Ratargul Swamp Forest', place: 'Sylhet', img: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=1200&auto=format&fit=crop', price: 2600, rating: 4.5,
+        highlights: ['Freshwater swamp forest', 'Boat rides', 'Monsoon greenery'],
+        about: 'Ratargul is a freshwater swamp forest where you can take serene boat rides amidst submerged trees, especially lush during monsoon.'
+      },
+      { id: 6, _id: "6", name: 'Bisnakandi', place: 'Sylhet', img: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop', price: 2400, rating: 4.5,
+        highlights: ['Stone beds & clear stream', 'Border hill views', 'Day trip friendly'],
+        about: 'Bisnakandi offers a scenic river with stone beds and hill backdrops near the India-Bangladesh border. Great for day trips and picnics.'
+      }
+    ];
+
+    function qs(sel){ return document.querySelector(sel); }
+
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+
+    // Fetch spot: try API -> fallback to local list
+    async function getSpot(){
+      try{
+        if(API_BASE){
+          // If your backend exposes GET /api/spots then find by id
+          const res = await fetch(`${API_BASE}/api/spots`);
+          const list = await res.json();
+          const found = list.find(s => (s._id || String(s.id)) === id);
+          if(found) return found;
+        }
+      }catch(e){ console.warn('API fetch failed, using fallback.'); }
+      return fallbackSpots.find(s => String(s._id) === id || String(s.id) === id) || fallbackSpots[0];
+    }
+
+    function renderSpot(s){
+      qs('#crumb').textContent = s.name;
+      qs('#heroImg').src = s.img;
+      qs('#heroImg').alt = s.name;
+      qs('#spotName').textContent = s.name;
+      qs('#spotPlace').textContent = s.place;
+      qs('#price').textContent = s.price;
+      if(s.rating){ qs('#ratingWrap').textContent = `Rating ${s.rating} / 5`; }
+
+      const hl = (s.highlights && s.highlights.length ? s.highlights : ['Beautiful scenery','Local food & culture','Good for families']).map(item=>`<li>• ${item}</li>`).join('');
+      qs('#highlights').innerHTML = hl;
+      qs('#about').textContent = s.about || 'Details coming soon.';
+    }
+
+    // Booking submit handler
+    qs('#bookForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const form = e.target;
+      const payload = {
+        destinationId: id,
+        date: form.querySelector('input[type="date"]').value,
+        people: Number(form.querySelector('input[type="number"]').value),
+        email: form.querySelector('input[type="email"]').value,
+      };
+
+      if(!API_BASE){
+        qs('#bookMsg').classList.remove('hidden');
+        setTimeout(()=>qs('#bookMsg').classList.add('hidden'), 3000);
+        return;
+      }
+
+      try{
+        const res = await fetch(`${API_BASE}/api/bookings`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if(res.ok){
+          qs('#bookMsg').classList.remove('hidden');
+          setTimeout(()=>qs('#bookMsg').classList.add('hidden'), 3000);
+        } else {
+          alert(data.error || 'Booking failed');
+        }
+      }catch(err){
+        alert('Network error');
+      }
+    });
+
+    // Init
+    (async ()=>{
+      const spot = await getSpot();
+      renderSpot(spot);
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

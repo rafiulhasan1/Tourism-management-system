@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tourify — Guide Details</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- Header -->
+  <header class="border-b bg-white/90 backdrop-blur sticky top-0 z-40">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="text-emerald-600 font-bold text-2xl">Tourify</a>
+
+      <nav class="hidden md:flex gap-6 text-sm">
+        <a href="index.html">Home</a>
+        <a href="tourism.html">Tourism</a>
+        <a href="tourist-spots.html">Tourist Spots</a>
+        <a href="tour-guides.html" class="text-emerald-600 font-semibold">Tour Guides</a>
+        <a href="index.html#booking">Booking</a>
+        <a href="index.html#support">Support</a>
+        <a href="login.html"
+          class="px-4 py-2 border rounded-full text-emerald-600 border-emerald-600 hover:bg-emerald-600 hover:text-white transition">
+          Login
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-10 grid lg:grid-cols-3 gap-10">
+
+    <!-- Left Content -->
+    <section class="lg:col-span-2">
+
+      <img id="guideImg" src="" alt="" class="w-full h-80 object-cover rounded-2xl shadow" />
+
+      <h1 id="guideName" class="mt-6 text-3xl font-bold"></h1>
+      <p id="guideBase" class="text-slate-600 mt-1"></p>
+
+      <div class="mt-5 grid grid-cols-2 gap-4">
+        <div class="border rounded-2xl bg-white p-5 shadow-sm">
+          <h2 class="font-semibold">Languages</h2>
+          <p id="guideLang" class="text-sm text-slate-700 mt-1"></p>
+        </div>
+
+        <div class="border rounded-2xl bg-white p-5 shadow-sm">
+          <h2 class="font-semibold">Rating</h2>
+          <p id="guideRate" class="text-amber-500 text-lg mt-1"></p>
+        </div>
+      </div>
+
+      <article class="mt-6 border rounded-2xl bg-white p-6 shadow-sm">
+        <h2 class="font-semibold text-lg">About Guide</h2>
+        <p id="guideAbout" class="text-slate-700 leading-7 mt-2"></p>
+      </article>
+
+    </section>
+
+    <!-- Right Content -->
+    <aside class="lg:col-span-1">
+
+      <div class="border rounded-2xl bg-white p-6 shadow-sm sticky top-24">
+        <h2 class="font-semibold mb-4">Contact Guide</h2>
+
+        <form id="contactForm" class="grid gap-3">
+          <label class="text-sm">Your Name
+            <input type="text" required class="w-full mt-1 p-2 border rounded-xl" />
+          </label>
+
+          <label class="text-sm">Your Email
+            <input type="email" required class="w-full mt-1 p-2 border rounded-xl" placeholder="you@example.com" />
+          </label>
+
+          <label class="text-sm">Message
+            <textarea required class="w-full mt-1 p-2 border rounded-xl" rows="3"></textarea>
+          </label>
+
+          <button type="submit"
+            class="mt-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-semibold">
+            Send Message
+          </button>
+
+          <p id="msg" class="hidden text-emerald-700 font-medium mt-2">
+            Message sent successfully!
+          </p>
+        </form>
+
+        <a href="tour-guides.html" class="text-sm inline-block mt-4 text-slate-700 hover:text-emerald-600">
+          ← Back to all guides
+        </a>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <footer class="mt-12 border-t">
+    <p class="text-center py-6 text-sm text-slate-500">
+      © <span id="year"></span> Tourify — All Rights Reserved.
+    </p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const params = new URLSearchParams(location.search);
+    const id = params.get("id");
+
+    // Guide data (same IDs as main page)
+    const guideList = [
+      {
+        id: "g1",
+        name: "Rashedul Islam",
+        base: "Cox’s Bazar",
+        lang: "English, Bangla",
+        rating: 4.8,
+        img: "https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=600&auto=format&fit=crop",
+        about:
+          "Rashedul Islam is an experienced tour guide with over 7 years of guiding experience in Cox’s Bazar and nearby attractions. He is friendly, helpful, and highly knowledgeable about local culture, seafood spots, and hidden beaches."
+      },
+      {
+        id: "g2",
+        name: "Tania Akter",
+        base: "Sylhet",
+        lang: "Bangla, Hindi",
+        rating: 4.7,
+        img: "https://images.unsplash.com/photo-1548142813-c348350df52b?q=80&w=600&auto=format&fit=crop",
+        
+        about:
+          "Tania Akter specializes in guiding tours in Sylhet. She is multilingual and well-known for her hospitality and storytelling. She has guided more than 500 tourists across Ratargul, Jaflong, Bichanakandi and tea gardens."
+      },
+      {
+        id: "g3",
+        name: "Sumon Talukdar",
+        base: "Rangamati",
+        lang: "English, Bangla",
+        rating: 4.9,
+        img: "https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?q=80&w=600&auto=format&fit=crop",
+        about:
+          "Sumon Talukdar has vast experience in guiding tourists across Rangamati. He specializes in tribal culture tours, hill trekking, and river cruises. Tourists love his politeness and deep knowledge of hill tracks."
+      }
+    ];
+
+    const guide = guideList.find(g => g.id === id) || guideList[0];
+
+    document.getElementById("guideImg").src = guide.img;
+    document.getElementById("guideName").textContent = guide.name;
+    document.getElementById("guideBase").textContent = "Base: " + guide.base;
+    document.getElementById("guideLang").textContent = guide.lang;
+    document.getElementById("guideRate").textContent = "⭐ " + guide.rating;
+    document.getElementById("guideAbout").textContent = guide.about;
+
+    document.getElementById("contactForm").addEventListener("submit", e => {
+      e.preventDefault();
+      document.getElementById("msg").classList.remove("hidden");
+      setTimeout(() => {
+        document.getElementById("msg").classList.add("hidden");
+      }, 2500);
+    });
+  </script>
+
+</body>
+</html>
